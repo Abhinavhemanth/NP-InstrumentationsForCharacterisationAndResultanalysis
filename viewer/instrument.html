@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instrument Viewer | NanoCharacterization</title>
+<meta name="description" content="Interactive 3D instrument viewer: exploded view, working principle, parts, analysis workflow and results.">
+<link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/viewer.css">
+</head>
+<body data-base="../" data-page="instruments">
+<div id="nav-root"></div>
+
+<!-- Reusable viewer template: all content is loaded from ?id=<instrument id> (see instrument-data.js) -->
+<section class="vhead" id="vhead"></section>
+
+<div class="vnav" id="vnavwrap"><div class="vnav-in" id="vnav" role="tablist" aria-label="Viewer sections"></div></div>
+
+<main class="vmain" id="vmain">
+  <div class="stage" id="stage">
+    <div class="host" id="host"></div>
+    <div class="labels" id="labels"></div>
+    <div class="tools3d" id="tools3d">
+      <button id="btn-reset" type="button" aria-label="Reset camera">Reset view</button>
+      <button id="btn-env" type="button" aria-label="Toggle reflections">Reflections: on</button>
+      <button id="btn-spin" type="button">Auto-rotate: on</button>
+      <button id="btn-full" type="button" aria-label="Full screen">Full screen</button>
+    </div>
+    <div class="hint3d" id="hint3d">Drag to rotate · scroll to zoom · right-drag to pan</div>
+    <div class="overlay show" id="ov" role="status" aria-live="polite"></div>
+  </div>
+  <article class="panel" id="panel" aria-live="polite"></article>
+</main>
+
+<noscript><div class="wrap" style="padding:40px 0"><p>This viewer needs JavaScript.</p></div></noscript>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="realism.js"></script>
+<script src="instrument-data.js"></script>
+<script src="models.js"></script>
+<script src="models-extra.js"></script>
+<script src="../js/main.js"></script>
+<script src="viewer-engine.js"></script>
+</body>
+</html>
